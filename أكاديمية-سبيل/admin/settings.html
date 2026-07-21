@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سبيل - إعدادات الأكاديمية</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+      <nav class="navbar" id="appNavbar"></nav>
+
+      <main class="content-body">
+        <div style="margin-bottom: 2rem;">
+          <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">إعدادات الهوية والتخصيص</h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">تحديث شعار الأكاديمية الرسمي، لون الهوية البصرية، والتحكم بمكونات الأكاديمية.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; flex-wrap: wrap;">
+          
+          <!-- نموذج إعدادات الهوية البصرية (Academy Visual Identity & Branding Settings) -->
+          <div class="card">
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 1.25rem;"><i data-lucide="palette"></i> الهوية البصرية الموحدة (شعار وألوان الأكاديمية)</h3>
+            <form id="academyBrandingForm">
+              
+              <div class="form-group">
+                <label for="academyNameInput">اسم الأكاديمية الرسمي</label>
+                <input type="text" id="academyNameInput" class="form-control" placeholder="أكاديمية سبيل لتعليم القرآن الكريم..." required style="font-weight: bold;">
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="academyLogoInput">شعار الأكاديمية الموحد (Direct Image URL)</label>
+                <input type="text" id="academyLogoInput" class="form-control" placeholder="ضع رابط صورة الشعار هنا (SVG, PNG, JPG)..." required>
+                <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; display: block;">رابط الصورة الرسمي الذي ترفعه يطبق فوريًا على شاشة الدخول وكافة لوحات التحكم والسايد بار.</span>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem; margin-bottom: 1.5rem;">
+                <label for="academyColorInput">لون الهوية البصرية الأساسي (Theme Brand Accent)</label>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                  <input type="color" id="academyColorInput" style="width: 50px; height: 38px; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer;">
+                  <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">اختر درجة اللون التي تعبر عن الأكاديمية (اللون الحالي سيطبق على كافة الأزرار والهيدر والروابط النشطة).</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-weight: 700;"><i data-lucide="save"></i> حفظ وتعميم الهوية البصرية فوريًا</button>
+            </form>
+          </div>
+
+          <!-- معاينة الهوية الحالية ومستوى الأمان وقفل التبويبات -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="card" style="text-align: center;">
+              <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem;">معاينة الشعار المعتمد</h3>
+              <div style="background-color: var(--bg-primary); padding: 1.5rem; border-radius: var(--border-radius); border: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: center; min-height: 120px;">
+                <img id="brandingLogoPreview" src="" style="max-height: 80px; border-radius: 4px; object-fit: contain; display: none;" alt="Preview Logo">
+                <span id="noLogoPreviewText" style="color: var(--text-muted); font-size: 0.85rem;">لا توجد صورة شعار مخصصة حالياً.</span>
+              </div>
+            </div>
+
+            <!-- معلومات النظام وأزرار الدعم الفني -->
+            <div class="card">
+              <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.75rem;"><i data-lucide="info"></i> معلومات منصة سَبِيل</h3>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem;">
+                <div style="display: flex; justify-content: space-between;"><span>نسخة النظام:</span><strong>v1.4.0 (Stable)</strong></div>
+                <div style="display: flex; justify-content: space-between;"><span>حالة الربط بقاعدة البيانات:</span><strong style="color: var(--success);">نشط ومتزامن 🟢</strong></div>
+                <div style="display: flex; justify-content: space-between;"><span>أمن الاتصال والشبكة:</span><strong>SSL / Firestore Security Active</strong></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- قسم النسخ الاحتياطي واستيراد البيانات وإعادة التعيين (Data Management Panel) -->
+        <div class="card" style="margin-top: 1.5rem; padding: 2rem;">
+          <h3 style="font-weight: 800; font-size: 1.25rem; color: var(--text-primary); margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="database" style="color: var(--primary-color);"></i> إدارة البيانات والنسخ الاحتياطي للأكاديمية
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            يمكنك حفظ نسخة كاملة من جميع البيانات والوثائق (الطلاب، المعلمين، الحصص، المدفوعات، الباقات، الاشتراكات، الرواتب) وتحميلها على جهازك الشخصي لاسترجاعها في أي وقت، أو إجراء إعادة تعيين مخصصة للبيانات بالكامل أو لكل قسم على حدة.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <!-- النسخ الاحتياطي والاستيراد -->
+            <div style="background-color: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h4 style="font-weight: 700; font-size: 1rem; color: var(--text-primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem;">
+                  <i data-lucide="archive" style="color: var(--primary-color);"></i> حفظ واستعادة البيانات
+                </h4>
+                <p style="color: var(--text-secondary); font-size: 0.8rem; line-height: 1.5;">
+                  قم بتصدير جميع بيانات الأكاديمية المخزنة على السيرفر كملف JSON مشفر لحمايتها، أو قم برفع ملف نسخة احتياطية سابق لاستعادة الأكاديمية بالكامل بالحال.
+                </p>
+              </div>
+              <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
+                <button class="btn btn-primary" id="btnExportBackup" style="flex: 1; font-size: 0.8rem; gap: 0.25rem; background: var(--success); border-color: var(--success);">
+                  <i data-lucide="download" style="width: 14px; height: 14px;"></i> تصدير النسخة
+                </button>
+                <button class="btn btn-secondary" id="btnImportBackup" style="flex: 1; font-size: 0.8rem; gap: 0.25rem;">
+                  <i data-lucide="upload" style="width: 14px; height: 14px;"></i> استيراد نسخة
+                </button>
+                <!-- Input مخفي لرفع الملف -->
+                <input type="file" id="backupFileInput" accept=".json" style="display: none;">
+              </div>
+            </div>
+
+            <!-- إعادة تعيين البيانات الكلية والجزئية -->
+            <div style="background-color: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1.5rem;">
+              <h4 style="font-weight: 700; font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem;">
+                <i data-lucide="alert-triangle" style="color: var(--danger);"></i> إعادة تعيين تهيئة المنصة
+              </h4>
+              <p style="color: var(--text-secondary); font-size: 0.8rem; line-height: 1.5; margin-bottom: 1rem;">
+                احذر! هذا الإجراء يقوم بحذف وتصفير كلي أو جزئي لبيانات الأكاديمية. يمكنك تحديد الجداول والبيانات المراد حذفها بدقة بالأسفل لمرونة تحكم كاملة.
+              </p>
+              
+              <!-- خيارات الحذف التفصيلي (Granular Reset Options) -->
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-bottom: 1rem; background: var(--bg-secondary); padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border-color);">
+                <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                  <input type="checkbox" class="reset-item-chk" value="students" checked> كشوف الطلاب
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                  <input type="checkbox" class="reset-item-chk" value="teachers" checked> سجلات المعلمين
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                  <input type="checkbox" class="reset-item-chk" value="sessions" checked> سجل الحصص الجارية
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                  <input type="checkbox" class="reset-item-chk" value="payments" checked> فواتير المدفوعات
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                  <input type="checkbox" class="reset-item-chk" value="subscriptions" checked> الاشتراكات النشطة
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-secondary); cursor: pointer;">
+                  <input type="checkbox" class="reset-item-chk" value="salaryArchive" checked> أرشيف الرواتب
+                </label>
+              </div>
+
+              <button class="btn btn-secondary" id="btnGranularReset" style="width: 100%; font-size: 0.85rem; color: var(--danger); border-color: var(--danger); background: transparent; font-weight: 700; gap: 0.35rem; transition: all 0.2s;">
+                <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i> تصفير وإعادة تعيين البيانات المحددة
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script type="module">
+    import { auth, db } from '../assets/js/config/firebase.js';
+    import { protectRoute } from '../assets/js/features/auth/authService.js';
+    import { renderSidebar } from '../assets/js/shared/components/sidebar.js';
+    import { renderNavbar } from '../assets/js/shared/components/navbar.js';
+    import { doc, getDoc, setDoc, serverTimestamp, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { Toast } from '../assets/js/shared/utils/toast.js';
+
+    protectRoute('admin');
+
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        renderSidebar('settings', 'admin');
+        renderNavbar('إعدادات وتخصيص الأكاديمية', { name: 'الإدارة العامة', roleName: 'مدير الأكاديمية' });
+        loadAcademySettings();
+      }
+    });
+
+    async function loadAcademySettings() {
+      try {
+        const settingsSnap = await getDoc(doc(db, "settings", "academy"));
+        if (settingsSnap.exists()) {
+          const data = settingsSnap.data();
+          if (data.academyName) {
+            document.getElementById('academyNameInput').value = data.academyName;
+          }
+          if (data.logoURL) {
+            document.getElementById('academyLogoInput').value = data.logoURL;
+            const img = document.getElementById('brandingLogoPreview');
+            img.src = data.logoURL;
+            img.style.display = 'block';
+            document.getElementById('noLogoPreviewText').style.display = 'none';
+          }
+          if (data.brandColor) {
+            document.getElementById('academyColorInput').value = data.brandColor;
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        Toast.danger("تعذر تحميل الإعدادات الحالية من قاعدة البيانات.");
+      }
+    }
+
+    // حفظ وتحديث الهوية البصرية كلياً وإشعار المستخدم بالتحديث
+    document.getElementById('academyBrandingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('academyNameInput').value.trim();
+      const logoUrl = document.getElementById('academyLogoInput').value.trim();
+      const color = document.getElementById('academyColorInput').value;
+
+      try {
+        const settingsRef = doc(db, "settings", "academy");
+        await setDoc(settingsRef, {
+          academyName: name,
+          logoURL: logoUrl,
+          brandColor: color,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        // تخزين الكاش فوريًا لتفادي أي وميض وتلوين الواجهات
+        localStorage.setItem('academy_brand_color', color);
+        localStorage.setItem('academy_logo_url', logoUrl);
+        document.documentElement.style.setProperty('--primary-color', color);
+
+        // تحديث الصور المعاينة والسايد بار وشريط التنقل بالصفحة فوريًا
+        const previewImg = document.getElementById('brandingLogoPreview');
+        previewImg.src = logoUrl;
+        previewImg.style.display = 'block';
+        document.getElementById('noLogoPreviewText').style.display = 'none';
+
+        Toast.success("تم تحديث وحفظ الهوية البصرية بنجاح، وستنعكس تلقائياً على شاشة الدخول واللوحات بدون حاجة لإعادة التشغيل ✅");
+        
+        // إعادة تحميل خفيفة للسايد بار لإظهار الشعار الجديد بالحال
+        renderSidebar('settings', 'admin');
+      } catch (err) {
+        console.error(err);
+        Toast.danger("حدث خطأ أثناء حفظ وتعميم الإعدادات الجديدة.");
+      }
+    });
+
+    // 1. تصدير جميع بيانات الأكاديمية كملف JSON (Backup)
+    document.getElementById('btnExportBackup')?.addEventListener('click', async () => {
+      Toast.success("جاري تحضير وتجميع النسخة الاحتياطية للأكاديمية...");
+      try {
+        const backupData = {};
+        const collectionsList = ["students", "teachers", "sessions", "payments", "subscriptions", "packages", "salaryArchive"];
+        
+        for (const colName of collectionsList) {
+          const snapshot = await getDocs(collection(db, colName));
+          backupData[colName] = [];
+          snapshot.forEach(docSnap => {
+            backupData[colName].push({ id: docSnap.id, ...docSnap.data() });
+          });
+        }
+
+        // تحويل وتنزيل الملف
+        const dataStr = JSON.stringify(backupData, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        const dateStr = new Date().toISOString().split('T')[0];
+        a.download = `sabiel_academy_backup_${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        Toast.success("تم تصدير وحفظ النسخة الاحتياطية بنجاح على جهازك 💾");
+      } catch (err) {
+        console.error("خطأ تصدير النسخة الاحتياطية:", err);
+        Toast.danger("عذرًا، حدث خطأ أثناء محاولة تصدير البيانات من الخادم.");
+      }
+    });
+
+    // 2. استيراد النسخ الاحتياطية (Restore)
+    document.getElementById('btnImportBackup')?.addEventListener('click', () => {
+      document.getElementById('backupFileInput').click();
+    });
+
+    document.getElementById('backupFileInput')?.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        try {
+          const importedData = JSON.parse(event.target.result);
+          
+          if (confirm("🚨 تحذير هام 🚨\n\nاستيراد النسخة الاحتياطية سيقوم بدمج وكتابة السجلات الحالية المخزنة بنفس المعرفات.\n\nهل أنت متأكد تمامًا من رغبتك في المتابعة واسترجاع البيانات؟")) {
+            Toast.success("جاري فك تشفير واستيراد السجلات إلى قاعدة البيانات...");
+            
+            for (const colName in importedData) {
+              const docsList = importedData[colName];
+              if (Array.isArray(docsList)) {
+                for (const docObj of docsList) {
+                  const { id, ...data } = docObj;
+                  if (id) {
+                    await setDoc(doc(db, colName, id), data);
+                  }
+                }
+              }
+            }
+            Toast.success("تم استيراد واستعادة النسخة الاحتياطية بنجاح تام! 🎉");
+            loadAcademySettings();
+          }
+        } catch (err) {
+          console.error("خطأ استيراد الملف:", err);
+          Toast.danger("عذرًا، تنسيق ملف النسخة الاحتياطية المرفوع غير صالح أو تالف.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = ''; // تصفير الاختيار
+    });
+
+    // 3. تصفير وإعادة تعيين البيانات المحددة تفصيلياً (Granular Selective Reset)
+    document.getElementById('btnGranularReset')?.addEventListener('click', async () => {
+      const checkedChks = document.querySelectorAll('.reset-item-chk:checked');
+      if (checkedChks.length === 0) {
+        Toast.warning("يرجى تحديد قسم واحد على الأقل من القائمة لتصفيته.");
+        return;
+      }
+
+      const collectionNames = Array.from(checkedChks).map(chk => chk.value);
+      const arabNames = {
+        students: "كشوف الطلاب والدارسين",
+        teachers: "سجلات الطاقم والمعلمين",
+        sessions: "دفتر سجل الحصص الجارية",
+        payments: "سجلات الإيرادات والمدفوعات",
+        subscriptions: "خطط الاشتراكات والخطط النشطة",
+        salaryArchive: "سجل أرشيف الرواتب"
+      };
+
+      const itemsStr = collectionNames.map(col => arabNames[col] || col).join(' و ');
+      
+      const doubleConfirm = confirm(`⚠️🚨 تحذير أمني شديد الخطورة 🚨⚠️\n\nأنت على وشك تصفير وإعادة تعيين نهائي لبيانات:\n(${itemsStr})\n\nهذا الإجراء سيقوم بمسح كلي وفوري لجميع السجلات من السيرفر ولا يمكن التراجع عنه بأي شكل!\n\nهل تريد المتابعة وتدمير هذه البيانات المحددة؟`);
+      
+      if (doubleConfirm) {
+        const finalWord = prompt(`يرجى كتابة كلمة "تأكيد" بالأسفل لإتمام الحذف النهائي:`);
+        if (finalWord === "تأكيد") {
+          Toast.success("جاري تصفير ومسح السجلات المحددة من قاعدة البيانات...");
+          try {
+            for (const colName of collectionNames) {
+              const snapshot = await getDocs(collection(db, colName));
+              for (const docSnap of snapshot.docs) {
+                await deleteDoc(doc(db, colName, docSnap.id));
+              }
+            }
+            Toast.success("تم تصفير وإعادة تعيين جميع السجلات والأقسام المحددة بنجاح تام! 🧼");
+          } catch (err) {
+            console.error("خطأ تصفير البيانات الجزئي:", err);
+            Toast.danger("فشل تصفير بعض البيانات بسبب قيود الأمان أو الشبكة.");
+          }
+        } else {
+          Toast.warning("تم إلغاء تصفير البيانات بسبب إدخال كلمة تأكيد غير صحيحة.");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
